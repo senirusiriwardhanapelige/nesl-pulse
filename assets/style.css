@@ -1,0 +1,83 @@
+:root, [data-bs-theme="dark"] {
+    --nesl-bg: #12161C;
+    --nesl-card: #1B2128;
+    --nesl-secondary: #2A323B;
+    --nesl-accent: #BFEA68;
+    --nesl-text: #F2F4F7;
+    --nesl-muted: #A9B1BC;
+    --nesl-error: #F28B9B;
+    --nesl-warning: #F5C26B;
+
+    --bs-body-bg: var(--nesl-bg);
+    --bs-body-color: var(--nesl-text);
+    --bs-border-color: var(--nesl-secondary);
+    --bs-link-color: var(--nesl-accent);
+    --bs-link-hover-color: #d4f59a;
+}
+
+.text-muted { color: var(--nesl-muted) !important; }
+.accent { color: var(--nesl-accent); }
+
+.site-nav { background: var(--nesl-card); border-bottom: 1px solid var(--nesl-secondary); }
+.site-nav .nav-link { color: var(--nesl-text); }
+.site-nav .nav-link.active { color: var(--nesl-accent); font-weight: 600; }
+
+.card { --bs-card-bg: var(--nesl-card); border-color: var(--nesl-secondary); }
+.table > :not(caption) > * > * { background: var(--nesl-card); color: var(--nesl-text); border-color: var(--nesl-secondary); }
+
+.btn-accent { background: var(--nesl-accent); color: #12161C; border: 0; font-weight: 600; }
+.btn-accent:hover, .btn-accent:focus { background: #d4f59a; color: #12161C; }
+.btn-secondary { background: var(--nesl-secondary); border-color: var(--nesl-secondary); color: var(--nesl-text); }
+.btn-secondary:hover { background: #38424d; border-color: #38424d; color: var(--nesl-text); }
+
+.form-control, .form-select { background: var(--nesl-secondary); border-color: #3b4652; color: var(--nesl-text); }
+.form-control:focus, .form-select:focus { background: var(--nesl-secondary); color: var(--nesl-text); border-color: var(--nesl-accent); box-shadow: 0 0 0 .2rem rgba(191, 234, 104, .25); }
+.form-control:disabled { opacity: .6; }
+.form-text { color: var(--nesl-muted); }
+
+.alert-danger { background: #3a1f25; border-color: var(--nesl-error); color: var(--nesl-error); }
+.alert-warning { background: #3a2f1a; border-color: var(--nesl-warning); color: var(--nesl-warning); }
+.alert-success, .alert-info { background: #232d17; border-color: var(--nesl-accent); color: var(--nesl-accent); }
+.is-invalid { border-color: var(--nesl-error) !important; }
+.error-text { color: var(--nesl-error); font-size: .9em; }
+.invalid-feedback, .text-danger { color: var(--nesl-error) !important; }
+.card-footer { background: var(--nesl-card); color: var(--nesl-text); }
+.high-contrast .card-footer { background: #000; color: #fff; }
+
+.scoreboard { font-size: 2rem; font-weight: 700; }
+.badge-live { background: var(--nesl-accent); color: #12161C; }
+.badge-ai { background: #3a2f1a; color: var(--nesl-warning); border: 1px solid var(--nesl-warning); font-weight: 500; }
+.badge-placeholder { background: var(--nesl-secondary); color: var(--nesl-muted); font-weight: 500; }
+.badge-built { background: var(--nesl-accent); color: #12161C; }
+.commentary-item { border-left: 3px solid var(--nesl-accent); padding-left: .75rem; margin-bottom: .75rem; }
+
+.placeholder-box { border: 2px dashed #46515d; border-radius: .5rem; padding: 1rem; background: transparent; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--nesl-accent); outline-offset: 2px; }
+
+.high-contrast {
+    --nesl-bg: #000;
+    --nesl-card: #000;
+    --nesl-secondary: #000;
+    --nesl-accent: #FFEB3B;
+    --nesl-text: #fff;
+    --nesl-muted: #fff;
+    --nesl-error: #ff8a8a;
+    --nesl-warning: #FFEB3B;
+    --bs-body-bg: #000;
+    --bs-body-color: #fff;
+    --bs-border-color: #fff;
+    --bs-link-color: #FFEB3B;
+}
+.high-contrast .site-nav, .high-contrast .card, .high-contrast .placeholder-box,
+.high-contrast .form-control, .high-contrast .alert, .high-contrast .btn-secondary,
+.high-contrast .badge-placeholder, .high-contrast .badge-ai { border: 2px solid #fff; }
+.high-contrast .btn-secondary { background: #000; color: #fff; }
+.high-contrast .btn-secondary.active, .high-contrast .btn-secondary:hover { background: #fff; color: #000; }
+.high-contrast .btn-accent { background: #FFEB3B; color: #000; }
+.high-contrast .form-control { background: #000; color: #fff; }
+.high-contrast .alert-danger, .high-contrast .alert-warning, .high-contrast .alert-success, .high-contrast .alert-info { background: #000; }
+.high-contrast .badge-live { background: #FFEB3B; color: #000; }
+.high-contrast .badge-ai, .high-contrast .badge-placeholder { background: #000; color: #fff; }
+.high-contrast .commentary-item { border-left-color: #FFEB3B; }
+.high-contrast a { text-decoration: underline; }
