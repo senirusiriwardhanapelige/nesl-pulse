@@ -11,7 +11,6 @@ define('MAX_QUANTITY', 10);
 define('VAT_RATE_PERCENT', 20);
 define('MAX_FAILED_LOGINS', 5);
 define('LOCK_MINUTES', 15);
-define('MIN_GROUP_SIZE', 10);
 define('MAX_QUESTION_LENGTH', 300);
 define('MAX_COMMENTARY_LENGTH', 280);
 define('GEMINI_TIMEOUT_SECONDS', 8);

@@ -130,6 +130,7 @@ $teams = $stmt->fetchAll();
 
 render_header('Live match');
 ?>
+<img src="assets/img/hero.svg" class="hero-img mb-4" alt="NeSL Pulse, National eSports League live">
 <?php if ($match === false): ?>
     <div class="alert alert-info">There is no live match right now.</div>
 <?php else: ?>
@@ -137,7 +138,11 @@ render_header('Live match');
     <div class="col-lg-7">
         <div class="card mb-4"><div class="card-body text-center">
             <span class="badge badge-live mb-2">LIVE</span>
-            <div class="scoreboard"><?= e($match['home']) ?> <?= $homeScore ?> - <?= $awayScore ?> <?= e($match['away']) ?></div>
+            <div class="d-flex justify-content-center align-items-center gap-3">
+                <img src="assets/img/team-<?= (int)$match['home_id'] ?>.svg" class="team-logo" alt="<?= e($match['home']) ?> logo">
+                <div class="scoreboard"><?= e($match['home']) ?> <?= $homeScore ?> - <?= $awayScore ?> <?= e($match['away']) ?></div>
+                <img src="assets/img/team-<?= (int)$match['away_id'] ?>.svg" class="team-logo" alt="<?= e($match['away']) ?> logo">
+            </div>
             <a class="btn btn-sm btn-secondary mt-2" href="index.php">Refresh score</a>
         </div></div>
 
@@ -202,7 +207,7 @@ render_header('Live match');
             <form method="post" class="d-flex justify-content-between align-items-center mb-2">
                 <?= csrf_field() ?>
                 <input type="hidden" name="follow_team" value="<?= (int)$t['team_id'] ?>">
-                <span><?= e($t['team_name']) ?></span>
+                <span class="d-flex align-items-center gap-2"><img src="assets/img/team-<?= (int)$t['team_id'] ?>.svg" class="team-logo-sm" alt=""><?= e($t['team_name']) ?></span>
                 <button class="btn btn-sm <?= $t['followed'] ? 'btn-secondary' : 'btn-accent' ?>"><?= $t['followed'] ? 'Unfollow' : 'Follow' ?></button>
             </form>
         <?php endforeach; ?>

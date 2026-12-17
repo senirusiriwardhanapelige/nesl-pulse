@@ -53,7 +53,11 @@ render_header('Shop');
     <?php if (!$products): ?><p class="text-muted">No products found.</p><?php endif; ?>
     <?php foreach ($products as $p): ?>
         <div class="col-sm-6 col-lg-4">
-            <div class="card h-100"><div class="card-body d-flex flex-column">
+            <div class="card h-100">
+                <?php if (is_file(__DIR__ . '/assets/img/product-' . (int)$p['product_id'] . '.svg')): ?>
+                    <img src="assets/img/product-<?= (int)$p['product_id'] ?>.svg" class="card-img-top product-img" alt="<?= e($p['product_name']) ?>">
+                <?php endif; ?>
+                <div class="card-body d-flex flex-column">
                 <div class="small text-muted"><?= e($p['product_category']) ?></div>
                 <h2 class="h6"><?= e($p['product_name']) ?></h2>
                 <div class="mb-3"><?= pence_to_money((int)round((float)$p['product_price'] * 100)) ?> <span class="small text-muted">inc. VAT</span></div>
@@ -72,5 +76,4 @@ render_header('Shop');
     <?php endforeach; ?>
 </div>
 
-<?php placeholder_box('Suggested for you', 'Products for the teams a fan follows would be listed here as recommendations.'); ?>
 <?php render_footer(); ?>

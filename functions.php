@@ -48,16 +48,6 @@ function logged_in_user_id(): int
     return (int)($_SESSION['user_id'] ?? 0);
 }
 
-function current_role(): string
-{
-    if (logged_in_user_id() === 0) {
-        return '';
-    }
-    $stmt = db()->prepare('SELECT user_role FROM user WHERE user_id = :id');
-    $stmt->execute([':id' => logged_in_user_id()]);
-    return (string)$stmt->fetchColumn();
-}
-
 function render_header(string $title, string $extraHead = ''): void
 {
     $page = basename($_SERVER['SCRIPT_NAME'] ?? '');
@@ -68,9 +58,6 @@ function render_header(string $title, string $extraHead = ''): void
         'shop.php'     => 'Shop',
         'basket.php'   => 'Basket (' . $basketCount . ')',
     ];
-    if (current_role() === 'sponsor') {
-        $links['sponsor.php'] = 'Sponsor report';
-    }
     ?>
 <!DOCTYPE html>
 <html lang="en-GB" data-bs-theme="dark">
@@ -123,19 +110,6 @@ function render_footer(): void
 </body>
 </html>
 <?php
-}
-
-function placeholder_box(string $title, string $text): void
-{
-    ?>
-    <div class="placeholder-box mb-3">
-        <div class="d-flex justify-content-between align-items-start">
-            <h2 class="h6 mb-1"><?= e($title) ?></h2>
-            <span class="badge badge-placeholder">Placeholder</span>
-        </div>
-        <p class="mb-0 text-muted"><?= e($text) ?></p>
-    </div>
-    <?php
 }
 
 // From my Task 1 AI log (problem 1: account registration)

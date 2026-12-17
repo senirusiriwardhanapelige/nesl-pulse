@@ -81,3 +81,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .high-contrast .badge-ai, .high-contrast .badge-placeholder { background: #000; color: #fff; }
 .high-contrast .commentary-item { border-left-color: #FFEB3B; }
 .high-contrast a { text-decoration: underline; }
+
+.hero-img { display: block; width: 100%; height: auto; border-radius: .75rem; border: 1px solid var(--nesl-secondary); }
+.team-logo { width: 48px; height: 48px; }
+.team-logo-sm { width: 28px; height: 28px; }
+.product-img { aspect-ratio: 5 / 3; object-fit: cover; }
+.high-contrast .hero-img, .high-contrast .product-img { border: 2px solid #fff; }
